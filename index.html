@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark" />
 
   <title>Arief Fandi Satria — Informatics Engineering Student</title>
-  <meta name="description" content="Arief Fandi Satria — mahasiswa Teknik Informatika yang senang belajar, membangun, dan menjelajah teknologi. Personal portfolio." />
+  <meta name="description" content="Arief Fandi Satria — mahasiswa Teknik Informatika yang senang belajar, membangun, dan menjelajah teknologi. Portofolio pengalaman, proyek, dan sertifikasi." />
   <meta name="author" content="Arief Fandi Satria" />
   <meta name="keywords" content="Arief Fandi Satria, afs-satria, Informatics Engineering, portfolio, Python, Linux, Git" />
 
@@ -37,8 +37,11 @@
 
       <nav class="nav" id="primary-nav" aria-label="Navigasi utama">
         <a href="#about" data-i18n="nav.about">Tentang</a>
+        <a href="#education" data-i18n="nav.education">Pendidikan</a>
         <a href="#skills" data-i18n="nav.skills">Keahlian</a>
+        <a href="#experience" data-i18n="nav.experience">Pengalaman</a>
         <a href="#projects" data-i18n="nav.projects">Proyek</a>
+        <a href="#certifications" data-i18n="nav.certifications">Sertifikasi</a>
         <a href="#contact" data-i18n="nav.contact">Kontak</a>
       </nav>
 
@@ -63,7 +66,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="badge badge-green reveal" data-i18n="hero.badge">Terbuka untuk kolaborasi</p>
+          <p class="badge badge-green reveal" data-i18n="hero.badge">Terbuka untuk magang &amp; kolaborasi</p>
           <p class="hero-greeting reveal" data-i18n="hero.greeting">Hai, saya</p>
           <h1 class="hero-title reveal" id="hero-title">Arief Fandi<br />Satria<span class="dot-accent" aria-hidden="true">.</span></h1>
           <p class="hero-role reveal" data-i18n="hero.role">Mahasiswa Teknik Informatika</p>
@@ -71,6 +74,7 @@
           <div class="hero-cta reveal">
             <a class="btn btn-primary" href="#projects" data-i18n="hero.ctaProjects">Lihat Proyek</a>
             <a class="btn btn-outline" href="#contact" data-i18n="hero.ctaContact">Hubungi Saya</a>
+            <a class="btn btn-outline" href="assets/CV-Arief-Fandi-Satria.pdf" download data-i18n="hero.cv">Unduh CV</a>
           </div>
         </div>
 
@@ -117,6 +121,7 @@
           <div class="about-text reveal">
             <p data-i18n="about.p1">Saya Arief Fandi Satria, mahasiswa Teknik Informatika yang percaya bahwa dunia teknologi tidak pernah berhenti berkembang. Saya menikmati proses memperluas wawasan dan mengasah kemampuan lewat berbagai proyek dan tantangan baru.</p>
             <p data-i18n="about.p2">Dari membangun cipher blok sederhana untuk mata kuliah kriptografi hingga mengotomasi animasi SVG lewat GitHub Actions, saya suka mengubah konsep menjadi sesuatu yang nyata — dan belajar dari setiap langkahnya.</p>
+            <p data-i18n="about.p3">Saat ini saya sedang menyiapkan diri untuk dunia kerja: memperkuat dasar rekayasa perangkat lunak, membangun portofolio proyek nyata, dan terbuka untuk peluang magang maupun kolaborasi.</p>
 
             <h3 class="mini-title" data-i18n="principles.title">Cara Saya Bekerja</h3>
             <ul class="chip-list" role="list">
@@ -133,6 +138,10 @@
               <div class="fact">
                 <dt data-i18n="facts.roleK">Peran</dt>
                 <dd data-i18n="facts.roleV">Mahasiswa Teknik Informatika</dd>
+              </div>
+              <div class="fact">
+                <dt data-i18n="facts.stageK">Tahap</dt>
+                <dd data-i18n="facts.stageV">Semester 5 · Menuju magang</dd>
               </div>
               <div class="fact">
                 <dt data-i18n="facts.focusK">Fokus</dt>
@@ -152,8 +161,19 @@
       </div>
     </section>
 
+    <!-- ============ EDUCATION ============ -->
+    <section class="section section-alt" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label" data-i18n="education.label">Pendidikan</p>
+          <h2 class="section-title" id="education-title" data-i18n="education.title">Latar Belakang Pendidikan</h2>
+        </div>
+        <div class="education-wrap" id="education-content"></div>
+      </div>
+    </section>
+
     <!-- ============ SKILLS ============ -->
-    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
+    <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <div class="section-head reveal">
           <p class="section-label" data-i18n="skills.label">Keahlian</p>
@@ -189,6 +209,17 @@
             </ul>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section-alt" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label" data-i18n="experience.label">Pengalaman</p>
+          <h2 class="section-title" id="experience-title" data-i18n="experience.title">Pengalaman &amp; Kegiatan</h2>
+        </div>
+        <div id="experience-content"></div>
       </div>
     </section>
 
@@ -249,8 +280,20 @@
       </div>
     </section>
 
+    <!-- ============ CERTIFICATIONS & ACHIEVEMENTS ============ -->
+    <section class="section section-alt" id="certifications" aria-labelledby="certifications-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label" data-i18n="certifications.label">Sertifikasi</p>
+          <h2 class="section-title" id="certifications-title" data-i18n="certifications.title">Sertifikasi &amp; Pelatihan</h2>
+        </div>
+        <div class="cert-grid" id="certifications-content"></div>
+        <div id="achievements-content"></div>
+      </div>
+    </section>
+
     <!-- ============ CONTACT ============ -->
-    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+    <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <div class="contact-card reveal">
           <div class="section-head">
@@ -262,6 +305,7 @@
           <div class="contact-actions">
             <a class="btn btn-primary" href="mailto:arieffandisatria2302@gmail.com" data-i18n="contact.emailCta">Kirim Email</a>
             <button class="btn btn-outline copy-btn" id="copyEmail" type="button" data-email="arieffandisatria2302@gmail.com" data-i18n="contact.copy">Salin Email</button>
+            <a class="btn btn-outline" href="assets/CV-Arief-Fandi-Satria.pdf" download data-i18n="contact.cv">Unduh CV</a>
           </div>
 
           <div class="social-row">
@@ -290,11 +334,12 @@
         <span class="brand-mark" aria-hidden="true">AFS</span>
         <p>Arief Fandi Satria</p>
       </div>
-      <p class="footer-note" data-i18n="footer.note">Dirancang &amp; dibangun sendiri dengan HTML, CSS &amp; JavaScript.</p>
+      <p class="footer-note">© <span data-year>2026</span> · <span data-i18n="footer.note">Dirancang &amp; dibangun sendiri dengan HTML, CSS &amp; JavaScript.</span></p>
       <a class="btn btn-ghost back-top" href="#top" data-i18n="footer.back">Kembali ke atas ↑</a>
     </div>
   </footer>
 
+  <script src="js/content.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

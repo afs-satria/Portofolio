@@ -1,6 +1,7 @@
 /* =========================================================
    Arief Fandi Satria — Personal Portfolio
-   main.js: bilingual (ID/EN), theme, nav, reveal, copy email
+   main.js: bilingual (ID/EN), theme, nav, reveal, copy email,
+            and dynamic rendering of content.js sections.
    No dependencies. Vanilla JS only.
    ========================================================= */
 (function () {
@@ -12,21 +13,26 @@
       "doc.title": "Arief Fandi Satria — Mahasiswa Teknik Informatika",
       "a11y.skip": "Lompat ke konten",
       "nav.about": "Tentang",
+      "nav.education": "Pendidikan",
       "nav.skills": "Keahlian",
+      "nav.experience": "Pengalaman",
       "nav.projects": "Proyek",
+      "nav.certifications": "Sertifikasi",
       "nav.contact": "Kontak",
 
-      "hero.badge": "Terbuka untuk kolaborasi",
+      "hero.badge": "Terbuka untuk magang & kolaborasi",
       "hero.greeting": "Hai, saya",
       "hero.role": "Mahasiswa Teknik Informatika",
       "hero.tagline": "Menjelajah teknologi, membangun hal-hal kecil yang bermakna, dan terus belajar.",
       "hero.ctaProjects": "Lihat Proyek",
       "hero.ctaContact": "Hubungi Saya",
+      "hero.cv": "Unduh CV",
 
       "about.label": "Tentang",
       "about.title": "Membangun dengan rasa ingin tahu",
       "about.p1": "Saya Arief Fandi Satria, mahasiswa Teknik Informatika yang percaya bahwa dunia teknologi tidak pernah berhenti berkembang. Saya menikmati proses memperluas wawasan dan mengasah kemampuan lewat berbagai proyek dan tantangan baru.",
       "about.p2": "Dari membangun cipher blok sederhana untuk mata kuliah kriptografi hingga mengotomasi animasi SVG lewat GitHub Actions, saya suka mengubah konsep menjadi sesuatu yang nyata — dan belajar dari setiap langkahnya.",
+      "about.p3": "Saat ini saya sedang menyiapkan diri untuk dunia kerja: memperkuat dasar rekayasa perangkat lunak, membangun portofolio proyek nyata, dan terbuka untuk peluang magang maupun kolaborasi.",
 
       "principles.title": "Cara Saya Bekerja",
       "principles.p1": "Pemecahan Masalah",
@@ -37,12 +43,19 @@
       "facts.title": "Sekilas",
       "facts.roleK": "Peran",
       "facts.roleV": "Mahasiswa Teknik Informatika",
+      "facts.stageK": "Tahap",
+      "facts.stageV": "Semester 5 · Menuju magang",
       "facts.focusK": "Fokus",
       "facts.focusV": "Perangkat Lunak & Dasar Keamanan Siber",
       "facts.stackK": "Perkakas",
       "facts.stackV": "Python · Git · Linux · Bash",
       "facts.langK": "Bahasa",
       "facts.langV": "Indonesia (asli) · Inggris (profesional)",
+
+      "education.label": "Pendidikan",
+      "education.title": "Latar Belakang Pendidikan",
+      "education.gpa": "IPK",
+      "education.coursework": "Mata Kuliah Relevan",
 
       "skills.label": "Keahlian",
       "skills.title": "Perkakas & Kemampuan",
@@ -53,6 +66,9 @@
       "skills.s2": "Struktur Data & Algoritma",
       "skills.s3": "Version Control",
       "skills.s4": "Problem Solving",
+
+      "experience.label": "Pengalaman",
+      "experience.title": "Pengalaman & Kegiatan",
 
       "projects.label": "Proyek",
       "projects.title": "Karya Pilihan",
@@ -67,12 +83,20 @@
       "projects.p3.title": "Portofolio Pribadi",
       "projects.p3.desc": "Website yang sedang Anda lihat ini — portofolio pribadi yang ringan dan responsif, dibangun dengan HTML, CSS, dan JavaScript murni tanpa build step, lengkap dengan dukungan dua bahasa (ID/EN).",
 
+      "certifications.label": "Sertifikasi",
+      "certifications.title": "Sertifikasi & Pelatihan",
+      "certifications.verify": "Verifikasi",
+      "certifications.achievementsTitle": "Pencapaian & Penghargaan",
+
+      "sample.badge": "Contoh",
+
       "contact.label": "Kontak",
       "contact.title": "Mari Terhubung",
       "contact.text": "Saya terbuka untuk kolaborasi, proyek belajar bersama, atau sekadar bertukar pikiran soal teknologi. Jangan ragu untuk menyapa!",
       "contact.emailCta": "Kirim Email",
       "contact.copy": "Salin Email",
       "contact.copied": "Email Tersalin!",
+      "contact.cv": "Unduh CV",
 
       "footer.note": "Dirancang & dibangun sendiri dengan HTML, CSS & JavaScript.",
       "footer.back": "Kembali ke atas ↑"
@@ -82,21 +106,26 @@
       "doc.title": "Arief Fandi Satria — Informatics Engineering Student",
       "a11y.skip": "Skip to content",
       "nav.about": "About",
+      "nav.education": "Education",
       "nav.skills": "Skills",
+      "nav.experience": "Experience",
       "nav.projects": "Projects",
+      "nav.certifications": "Certifications",
       "nav.contact": "Contact",
 
-      "hero.badge": "Open to collaboration",
+      "hero.badge": "Open to internships & collaboration",
       "hero.greeting": "Hi, I'm",
       "hero.role": "Informatics Engineering Student",
       "hero.tagline": "Exploring technology, building small meaningful things, and never stopping learning.",
       "hero.ctaProjects": "View Projects",
       "hero.ctaContact": "Contact Me",
+      "hero.cv": "Download CV",
 
       "about.label": "About",
       "about.title": "Building with curiosity",
       "about.p1": "I'm Arief Fandi Satria, an Informatics Engineering student who believes technology never stops evolving. I enjoy broadening my horizons and sharpening my skills through projects and new challenges.",
       "about.p2": "From building a toy block cipher for my cryptography course to automating an SVG animation with GitHub Actions, I love turning concepts into something real — and learning from every step.",
+      "about.p3": "Right now I'm preparing for the professional world: strengthening my software engineering fundamentals, building a portfolio of real projects, and staying open to internships and collaborations.",
 
       "principles.title": "How I Work",
       "principles.p1": "Problem Solving",
@@ -107,12 +136,19 @@
       "facts.title": "Quick Facts",
       "facts.roleK": "Role",
       "facts.roleV": "Informatics Engineering Student",
+      "facts.stageK": "Stage",
+      "facts.stageV": "5th semester · Heading to internship",
       "facts.focusK": "Focus",
       "facts.focusV": "Software & Cybersecurity Fundamentals",
       "facts.stackK": "Toolkit",
       "facts.stackV": "Python · Git · Linux · Bash",
       "facts.langK": "Languages",
       "facts.langV": "Indonesian (native) · English (professional)",
+
+      "education.label": "Education",
+      "education.title": "Educational Background",
+      "education.gpa": "GPA",
+      "education.coursework": "Relevant Coursework",
 
       "skills.label": "Skills",
       "skills.title": "Toolkit & Abilities",
@@ -123,6 +159,9 @@
       "skills.s2": "Data Structures & Algorithms",
       "skills.s3": "Version Control",
       "skills.s4": "Problem Solving",
+
+      "experience.label": "Experience",
+      "experience.title": "Experience & Activities",
 
       "projects.label": "Projects",
       "projects.title": "Selected Work",
@@ -137,12 +176,20 @@
       "projects.p3.title": "Personal Portfolio",
       "projects.p3.desc": "The site you're looking at now — a lightweight, responsive personal portfolio built with plain HTML, CSS, and JavaScript, no build step, with bilingual support (ID/EN).",
 
+      "certifications.label": "Certifications",
+      "certifications.title": "Certifications & Training",
+      "certifications.verify": "Verify",
+      "certifications.achievementsTitle": "Achievements & Awards",
+
+      "sample.badge": "Sample",
+
       "contact.label": "Contact",
       "contact.title": "Let's Connect",
       "contact.text": "I'm open to collaborations, learning projects, or just talking about technology. Feel free to say hi!",
       "contact.emailCta": "Send Email",
       "contact.copy": "Copy Email",
       "contact.copied": "Email Copied!",
+      "contact.cv": "Download CV",
 
       "footer.note": "Handcrafted with HTML, CSS & JavaScript.",
       "footer.back": "Back to top ↑"
@@ -152,6 +199,22 @@
   var STORAGE_LANG = "afs-lang";
   var STORAGE_THEME = "afs-theme";
   var root = document.documentElement;
+
+  /* ---------------- Small helpers ---------------- */
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function pick(field, lang) {
+    if (field == null) return "";
+    if (typeof field === "string") return field;
+    if (field[lang] != null) return field[lang];
+    if (field.id != null) return field.id;
+    if (field.en != null) return field.en;
+    return "";
+  }
 
   /* ---------------- Language ---------------- */
   function applyLanguage(lang) {
@@ -174,6 +237,7 @@
     }
 
     try { localStorage.setItem(STORAGE_LANG, lang); } catch (e) { /* ignore */ }
+    renderContent(lang);
     document.dispatchEvent(new CustomEvent("languagechange", { detail: { lang: lang } }));
   }
 
@@ -189,6 +253,103 @@
         applyLanguage(root.getAttribute("data-lang") === "id" ? "en" : "id");
       });
     }
+  }
+
+  /* ---------------- Dynamic content (content.js) ---------------- */
+  function renderContent(lang) {
+    var data = window.PORTFOLIO || {};
+    var dict = I18N[lang] || I18N.id;
+
+    function t(key) { return dict[key] || key; }
+    function tr(field) { return esc(pick(field, lang)); }
+    function sampleBadge(item) {
+      return item && item.sample ? '<span class="sample-badge">' + esc(t("sample.badge")) + "</span>" : "";
+    }
+
+    /* --- Education --- */
+    var eduHost = document.getElementById("education-content");
+    if (eduHost) {
+      var edu = data.education || [];
+      eduHost.innerHTML = edu.map(function (e) {
+        var courses = (e.coursework || []).map(function (c) {
+          return "<li>" + tr(c) + "</li>";
+        }).join("");
+        var gpaLine = e.gpa ? " · " + esc(t("education.gpa")) + " " + esc(e.gpa) : "";
+        return '<article class="edu-card reveal">' +
+            sampleBadge(e) +
+            '<div class="edu-main">' +
+              "<h3>" + tr(e.degree) + "</h3>" +
+              '<p class="edu-school">' + tr(e.school) + "</p>" +
+              '<p class="edu-meta">' + tr(e.period) + " · " + tr(e.location) + gpaLine + "</p>" +
+              '<p class="edu-summary">' + tr(e.summary) + "</p>" +
+            "</div>" +
+            (courses
+              ? '<div class="edu-courses"><h4>' + esc(t("education.coursework")) + '</h4><ul class="tag-list tag-list-sm">' + courses + "</ul></div>"
+              : "") +
+          "</article>";
+      }).join("");
+    }
+
+    /* --- Experience --- */
+    var expHost = document.getElementById("experience-content");
+    if (expHost) {
+      var exp = data.experience || [];
+      expHost.innerHTML = '<ol class="timeline">' + exp.map(function (x) {
+        var pts = (x.points || []).map(function (p) { return "<li>" + tr(p) + "</li>"; }).join("");
+        var tags = (x.tags || []).map(function (tg) { return "<li>" + esc(tg) + "</li>"; }).join("");
+        return '<li class="timeline-item reveal">' +
+            '<span class="timeline-dot" aria-hidden="true"></span>' +
+            '<div class="timeline-body">' +
+              '<div class="timeline-head">' +
+                "<h3>" + tr(x.role) + "</h3>" +
+                '<span class="badge badge-blue">' + tr(x.type) + "</span>" +
+                sampleBadge(x) +
+              "</div>" +
+              '<p class="timeline-meta">' + tr(x.org) + " · " + tr(x.period) + "</p>" +
+              (pts ? '<ul class="bullet-list">' + pts + "</ul>" : "") +
+              (tags ? '<ul class="tag-list tag-list-sm">' + tags + "</ul>" : "") +
+            "</div>" +
+          "</li>";
+      }).join("") + "</ol>";
+    }
+
+    /* --- Certifications --- */
+    var certHost = document.getElementById("certifications-content");
+    if (certHost) {
+      var certs = data.certifications || [];
+      certHost.innerHTML = certs.map(function (c) {
+        var tags = (c.tags || []).map(function (tg) { return "<li>" + esc(tg) + "</li>"; }).join("");
+        var link = c.link
+          ? '<a class="cert-link" href="' + esc(c.link) + '" target="_blank" rel="noopener">' +
+            esc(t("certifications.verify")) + ' <span aria-hidden="true">→</span></a>'
+          : "";
+        return '<article class="cert-card reveal">' +
+            sampleBadge(c) +
+            "<h3>" + tr(c.name) + "</h3>" +
+            '<p class="cert-issuer">' + tr(c.issuer) + "</p>" +
+            (tags ? '<ul class="tag-list tag-list-sm">' + tags + "</ul>" : "") +
+            '<div class="cert-foot"><span class="cert-year">' + esc(c.year || "") + "</span>" + link + "</div>" +
+          "</article>";
+      }).join("");
+    }
+
+    /* --- Achievements --- */
+    var achHost = document.getElementById("achievements-content");
+    if (achHost) {
+      var ach = data.achievements || [];
+      achHost.innerHTML = ach.length
+        ? '<h3 class="sub-title">' + esc(t("certifications.achievementsTitle")) + '</h3><ul class="award-list">' +
+          ach.map(function (a) {
+            return '<li class="award reveal">' +
+                '<span class="award-year">' + esc(a.year || "") + "</span>" +
+                '<div class="award-body"><strong>' + tr(a.title) + "</strong><p>" + tr(a.desc) + "</p>" +
+                sampleBadge(a) + "</div>" +
+              "</li>";
+          }).join("") + "</ul>"
+        : "";
+    }
+
+    observeReveals();
   }
 
   /* ---------------- Theme ---------------- */
@@ -234,22 +395,29 @@
   }
 
   /* ---------------- Reveal on scroll ---------------- */
-  function initReveal() {
-    var items = document.querySelectorAll(".reveal");
+  var revealObserver = null;
+
+  function getRevealObserver() {
+    if (revealObserver) return revealObserver;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) {
-      items.forEach(function (el) { el.classList.add("is-visible"); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
+    if (reduce || !("IntersectionObserver" in window)) return null;
+    revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
+          revealObserver.unobserve(entry.target);
         }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
-    items.forEach(function (el) { io.observe(el); });
+    return revealObserver;
+  }
+
+  function observeReveals() {
+    var io = getRevealObserver();
+    document.querySelectorAll(".reveal:not(.is-visible)").forEach(function (el) {
+      if (io) io.observe(el);
+      else el.classList.add("is-visible");
+    });
   }
 
   /* ---------------- Active nav link ---------------- */
@@ -279,7 +447,6 @@
   function initCopyEmail() {
     var btn = document.getElementById("copyEmail");
     if (!btn) return;
-    var original = null;
 
     function getText(key, fallback) {
       var lang = root.getAttribute("data-lang") || "id";
@@ -287,22 +454,7 @@
       return dict[key] || fallback;
     }
 
-    btn.addEventListener("click", function () {
-      var email = btn.getAttribute("data-email") || "";
-      var done = function () {
-        if (original === null) original = btn.textContent;
-        btn.textContent = getText("contact.copied", "Copied!");
-        setTimeout(function () { btn.textContent = getText("contact.copy", original); }, 1800);
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(done).catch(function () { fallback(email, done); });
-      } else {
-        fallback(email, done);
-      }
-    });
-
-    function fallback(text, cb) {
+    function fallbackCopy(text, cb) {
       var ta = document.createElement("textarea");
       ta.value = text;
       ta.setAttribute("readonly", "");
@@ -315,12 +467,25 @@
       cb();
     }
 
+    btn.addEventListener("click", function () {
+      var email = btn.getAttribute("data-email") || "";
+      function done() {
+        btn.textContent = getText("contact.copied", "Copied!");
+        setTimeout(function () { btn.textContent = getText("contact.copy", "Copy Email"); }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done).catch(function () { fallbackCopy(email, done); });
+      } else {
+        fallbackCopy(email, done);
+      }
+    });
+
     document.addEventListener("languagechange", function () {
       btn.textContent = getText("contact.copy", btn.textContent);
     });
   }
 
-  /* ---------------- Footer year (optional hook) ---------------- */
+  /* ---------------- Footer year ---------------- */
   function initYear() {
     var el = document.querySelector("[data-year]");
     if (el) el.textContent = String(new Date().getFullYear());
@@ -333,10 +498,10 @@
   }
 
   ready(function () {
-    initLanguage();
+    initLanguage();  // also triggers renderContent()
     initTheme();
     initMenu();
-    initReveal();
+    observeReveals();
     initActiveNav();
     initCopyEmail();
     initYear();
