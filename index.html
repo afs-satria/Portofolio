@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+
+  <title>Arief Fandi Satria — Informatics Engineering Student</title>
+  <meta name="description" content="Arief Fandi Satria — mahasiswa Teknik Informatika yang senang belajar, membangun, dan menjelajah teknologi. Personal portfolio." />
+  <meta name="author" content="Arief Fandi Satria" />
+  <meta name="keywords" content="Arief Fandi Satria, afs-satria, Informatics Engineering, portfolio, Python, Linux, Git" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Arief Fandi Satria — Informatics Engineering Student" />
+  <meta property="og:description" content="Mahasiswa Teknik Informatika yang senang belajar, membangun, dan menjelajah teknologi." />
+  <meta property="og:image" content="assets/og-cover.svg" />
+  <meta property="og:url" content="https://afs-satria.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Lompat ke konten</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Arief Fandi Satria — beranda">
+        <span class="brand-mark" aria-hidden="true">AFS</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Navigasi utama">
+        <a href="#about" data-i18n="nav.about">Tentang</a>
+        <a href="#skills" data-i18n="nav.skills">Keahlian</a>
+        <a href="#projects" data-i18n="nav.projects">Proyek</a>
+        <a href="#contact" data-i18n="nav.contact">Kontak</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost lang-toggle" id="langToggle" type="button" aria-label="Ganti bahasa">
+          <span class="lang-current" id="langCurrent">ID</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-other" id="langOther">EN</span>
+        </button>
+        <button class="btn btn-ghost theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <button class="btn btn-ghost menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
+          <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="badge badge-green reveal" data-i18n="hero.badge">Terbuka untuk kolaborasi</p>
+          <p class="hero-greeting reveal" data-i18n="hero.greeting">Hai, saya</p>
+          <h1 class="hero-title reveal" id="hero-title">Arief Fandi<br />Satria<span class="dot-accent" aria-hidden="true">.</span></h1>
+          <p class="hero-role reveal" data-i18n="hero.role">Mahasiswa Teknik Informatika</p>
+          <p class="hero-tagline reveal" data-i18n="hero.tagline">Menjelajah teknologi, membangun hal-hal kecil yang bermakna, dan terus belajar.</p>
+          <div class="hero-cta reveal">
+            <a class="btn btn-primary" href="#projects" data-i18n="hero.ctaProjects">Lihat Proyek</a>
+            <a class="btn btn-outline" href="#contact" data-i18n="hero.ctaContact">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <div class="hero-art reveal" aria-hidden="true">
+          <div class="avatar-card">
+            <div class="avatar-frame">
+              <img src="https://avatars.githubusercontent.com/u/282312258?v=4" alt="" width="280" height="280" loading="eager" />
+            </div>
+            <span class="sticker sticker-1">Python</span>
+            <span class="sticker sticker-2">Linux</span>
+            <span class="sticker sticker-3">Git</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- marquee -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>PYTHON</span><span aria-hidden="true">✦</span>
+          <span>GIT</span><span aria-hidden="true">✦</span>
+          <span>LINUX</span><span aria-hidden="true">✦</span>
+          <span>BASH</span><span aria-hidden="true">✦</span>
+          <span>GITHUB ACTIONS</span><span aria-hidden="true">✦</span>
+          <span>PROBLEM SOLVING</span><span aria-hidden="true">✦</span>
+          <span>PYTHON</span><span aria-hidden="true">✦</span>
+          <span>GIT</span><span aria-hidden="true">✦</span>
+          <span>LINUX</span><span aria-hidden="true">✦</span>
+          <span>BASH</span><span aria-hidden="true">✦</span>
+          <span>GITHUB ACTIONS</span><span aria-hidden="true">✦</span>
+          <span>PROBLEM SOLVING</span><span aria-hidden="true">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label" data-i18n="about.label">Tentang</p>
+          <h2 class="section-title" id="about-title" data-i18n="about.title">Membangun dengan rasa ingin tahu</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p data-i18n="about.p1">Saya Arief Fandi Satria, mahasiswa Teknik Informatika yang percaya bahwa dunia teknologi tidak pernah berhenti berkembang. Saya menikmati proses memperluas wawasan dan mengasah kemampuan lewat berbagai proyek dan tantangan baru.</p>
+            <p data-i18n="about.p2">Dari membangun cipher blok sederhana untuk mata kuliah kriptografi hingga mengotomasi animasi SVG lewat GitHub Actions, saya suka mengubah konsep menjadi sesuatu yang nyata — dan belajar dari setiap langkahnya.</p>
+
+            <h3 class="mini-title" data-i18n="principles.title">Cara Saya Bekerja</h3>
+            <ul class="chip-list" role="list">
+              <li class="chip chip-yellow" data-i18n="principles.p1">Pemecahan Masalah</li>
+              <li class="chip chip-blue" data-i18n="principles.p2">Kerja Tim</li>
+              <li class="chip chip-green" data-i18n="principles.p3">Adaptabilitas</li>
+              <li class="chip chip-pink" data-i18n="principles.p4">Rasa Ingin Tahu</li>
+            </ul>
+          </div>
+
+          <aside class="facts-card reveal" aria-label="Sekilas">
+            <h3 class="facts-title" data-i18n="facts.title">Sekilas</h3>
+            <dl class="facts">
+              <div class="fact">
+                <dt data-i18n="facts.roleK">Peran</dt>
+                <dd data-i18n="facts.roleV">Mahasiswa Teknik Informatika</dd>
+              </div>
+              <div class="fact">
+                <dt data-i18n="facts.focusK">Fokus</dt>
+                <dd data-i18n="facts.focusV">Perangkat Lunak &amp; Dasar Keamanan Siber</dd>
+              </div>
+              <div class="fact">
+                <dt data-i18n="facts.stackK">Perkakas</dt>
+                <dd data-i18n="facts.stackV">Python · Git · Linux · Bash</dd>
+              </div>
+              <div class="fact">
+                <dt data-i18n="facts.langK">Bahasa</dt>
+                <dd data-i18n="facts.langV">Indonesia (asli) · Inggris (profesional)</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label" data-i18n="skills.label">Keahlian</p>
+          <h2 class="section-title" id="skills-title" data-i18n="skills.title">Perkakas &amp; Kemampuan</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <h3 data-i18n="skills.cat1">Bahasa Pemrograman</h3>
+            <ul class="tag-list" role="list">
+              <li>Python</li>
+              <li>Bash</li>
+              <li>HTML / CSS</li>
+              <li>JavaScript</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3 data-i18n="skills.cat2">Alat &amp; Lingkungan</h3>
+            <ul class="tag-list" role="list">
+              <li>Git</li>
+              <li>Linux</li>
+              <li>GitHub Actions</li>
+              <li>CLI</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3 data-i18n="skills.cat3">Konsep &amp; Praktik</h3>
+            <ul class="tag-list" role="list">
+              <li data-i18n="skills.s1">Kriptografi Dasar</li>
+              <li data-i18n="skills.s2">Struktur Data &amp; Algoritma</li>
+              <li data-i18n="skills.s3">Version Control</li>
+              <li data-i18n="skills.s4">Problem Solving</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label" data-i18n="projects.label">Proyek</p>
+          <h2 class="section-title" id="projects-title" data-i18n="projects.title">Karya Pilihan</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-num" aria-hidden="true">01</span>
+              <span class="badge badge-yellow" data-i18n="projects.p1.tag">Coursework</span>
+            </div>
+            <h3 data-i18n="projects.p1.title">Enkripsi Block Cipher</h3>
+            <p data-i18n="projects.p1.desc">Cipher mainan 16-bit (jaringan Feistel 4 ronde) untuk tugas kelompok mata kuliah kriptografi, dilengkapi mode operasi ECB, CBC, dan CTR. Dibuat untuk memahami konsepnya, bukan untuk penggunaan nyata.</p>
+            <ul class="tag-list tag-list-sm" role="list">
+              <li>Python</li><li>Cryptography</li>
+            </ul>
+            <a class="link-arrow" href="https://github.com/afs-satria/Enkripsi-Block-Cipher" target="_blank" rel="noopener">
+              <span data-i18n="projects.viewRepo">Lihat Repositori</span> <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-num" aria-hidden="true">02</span>
+              <span class="badge badge-blue" data-i18n="projects.p2.tag">Otomasi</span>
+            </div>
+            <h3 data-i18n="projects.p2.title">Cat Contribution Graph</h3>
+            <p data-i18n="projects.p2.desc">Animasi di profil GitHub saya: seekor kucing berjalan menelusuri jalur Hamiltonian di grid kontribusi lalu memakan setiap kotak. SVG dibuat manual tanpa library, dijalankan harian lewat GitHub Actions.</p>
+            <ul class="tag-list tag-list-sm" role="list">
+              <li>Node.js</li><li>SVG</li><li>GitHub Actions</li>
+            </ul>
+            <a class="link-arrow" href="https://github.com/afs-satria/afs-satria" target="_blank" rel="noopener">
+              <span data-i18n="projects.viewRepo">Lihat Repositori</span> <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-num" aria-hidden="true">03</span>
+              <span class="badge badge-green" data-i18n="projects.p3.tag">Web</span>
+            </div>
+            <h3 data-i18n="projects.p3.title">Portofolio Pribadi</h3>
+            <p data-i18n="projects.p3.desc">Website yang sedang Anda lihat ini — portofolio pribadi yang ringan dan responsif, dibangun dengan HTML, CSS, dan JavaScript murni tanpa build step, lengkap dengan dukungan dua bahasa (ID/EN).</p>
+            <ul class="tag-list tag-list-sm" role="list">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+            <a class="link-arrow" href="https://github.com/afs-satria" target="_blank" rel="noopener">
+              <span data-i18n="projects.viewRepo">Lihat Repositori</span> <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="section-head">
+            <p class="section-label" data-i18n="contact.label">Kontak</p>
+            <h2 class="section-title" id="contact-title" data-i18n="contact.title">Mari Terhubung</h2>
+            <p class="contact-text" data-i18n="contact.text">Saya terbuka untuk kolaborasi, proyek belajar bersama, atau sekadar bertukar pikiran soal teknologi. Jangan ragu untuk menyapa!</p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:arieffandisatria2302@gmail.com" data-i18n="contact.emailCta">Kirim Email</a>
+            <button class="btn btn-outline copy-btn" id="copyEmail" type="button" data-email="arieffandisatria2302@gmail.com" data-i18n="contact.copy">Salin Email</button>
+          </div>
+
+          <div class="social-row">
+            <a class="social-link" href="https://github.com/afs-satria" target="_blank" rel="noopener">
+              <span class="social-icon" aria-hidden="true">GH</span>
+              <span>github.com/afs-satria</span>
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/arief-fandi-satria-5a9a10288" target="_blank" rel="noopener">
+              <span class="social-icon" aria-hidden="true">in</span>
+              <span>linkedin.com/in/arief-fandi-satria</span>
+            </a>
+            <a class="social-link" href="mailto:arieffandisatria2302@gmail.com">
+              <span class="social-icon" aria-hidden="true">@</span>
+              <span>arieffandisatria2302@gmail.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">AFS</span>
+        <p>Arief Fandi Satria</p>
+      </div>
+      <p class="footer-note" data-i18n="footer.note">Dirancang &amp; dibangun sendiri dengan HTML, CSS &amp; JavaScript.</p>
+      <a class="btn btn-ghost back-top" href="#top" data-i18n="footer.back">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
