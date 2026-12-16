@@ -377,6 +377,9 @@ p { margin: 0 0 1rem; }
 .footer-note { margin: 0; font-size: .9rem; color: var(--ink-soft); }
 .back-top { text-decoration: none; }
 
+/* ---------- Utility ---------- */
+[hidden] { display: none !important; }
+
 /* ---------- Reveal animation ---------- */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }

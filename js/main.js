@@ -43,10 +43,12 @@
       "facts.title": "Sekilas",
       "facts.roleK": "Peran",
       "facts.roleV": "Mahasiswa Teknik Informatika",
+      "facts.campusK": "Kampus",
+      "facts.campusV": "Institut Teknologi Sumatera",
       "facts.stageK": "Tahap",
-      "facts.stageV": "Semester 5 · Menuju magang",
+      "facts.stageV": "Semester 6 · Teknik Informatika",
       "facts.focusK": "Fokus",
-      "facts.focusV": "Perangkat Lunak & Dasar Keamanan Siber",
+      "facts.focusV": "Perangkat Lunak & Keamanan Siber",
       "facts.stackK": "Perkakas",
       "facts.stackV": "Python · Git · Linux · Bash",
       "facts.langK": "Bahasa",
@@ -136,10 +138,12 @@
       "facts.title": "Quick Facts",
       "facts.roleK": "Role",
       "facts.roleV": "Informatics Engineering Student",
+      "facts.campusK": "Campus",
+      "facts.campusV": "Institut Teknologi Sumatera (ITERA)",
       "facts.stageK": "Stage",
-      "facts.stageV": "5th semester · Heading to internship",
+      "facts.stageV": "6th semester · Informatics Engineering",
       "facts.focusK": "Focus",
-      "facts.focusV": "Software & Cybersecurity Fundamentals",
+      "facts.focusV": "Software & Cybersecurity",
       "facts.stackK": "Toolkit",
       "facts.stackV": "Python · Git · Linux · Bash",
       "facts.langK": "Languages",
@@ -214,6 +218,13 @@
     if (field.id != null) return field.id;
     if (field.en != null) return field.en;
     return "";
+  }
+
+  function setSectionVisible(sectionEl, visible) {
+    if (!sectionEl) return;
+    sectionEl.hidden = !visible;
+    var link = document.querySelector('.nav a[href="#' + sectionEl.id + '"]');
+    if (link) link.hidden = !visible;
   }
 
   /* ---------------- Language ---------------- */
@@ -292,8 +303,10 @@
 
     /* --- Experience --- */
     var expHost = document.getElementById("experience-content");
+    var expSection = document.getElementById("experience");
     if (expHost) {
       var exp = data.experience || [];
+      setSectionVisible(expSection, exp.length > 0);
       expHost.innerHTML = '<ol class="timeline">' + exp.map(function (x) {
         var pts = (x.points || []).map(function (p) { return "<li>" + tr(p) + "</li>"; }).join("");
         var tags = (x.tags || []).map(function (tg) { return "<li>" + esc(tg) + "</li>"; }).join("");
