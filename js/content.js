@@ -51,7 +51,21 @@ window.PORTFOLIO = {
        tags: ["Teamwork", "Python"]
      }
   --------------------------------------------------------------- */
-  experience: [],
+  experience: [
+    {
+      role:   { id: "Staff Keamanan", en: "Security Staff" },
+      org:    { id: "HMIF · Aula Parrona", en: "HMIF · Aula Parrona" },
+      type:   { id: "Organisasi & Kepanitiaan", en: "Organization & Committee" },
+      period: { id: "2025/2026", en: "2025/2026" },
+      points: [
+        {
+          id: "Menjaga keamanan dan ketertiban selama acara serta memastikan seluruh rangkaian kegiatan berjalan lancar, sehingga acara berlangsung dari awal hingga akhir tanpa kendala.",
+          en: "Maintained security and order throughout the event and ensured the entire agenda ran smoothly, so the event proceeded from start to finish without any issues."
+        }
+      ],
+      tags: ["Security", "Event", "Teamwork"]
+    }
+  ],
 
   /* ---------------- Sertifikasi & Pelatihan ---------------- */
   certifications: [
