@@ -91,11 +91,11 @@ window.PORTFOLIO = {
       tags:   ["AI", "Google"]
     },
     {
-      name:   { id: "Microcertificate of Completion — Effective Speaking and Listening Skills (Bahasa)", en: "Microcertificate of Completion — Effective Speaking and Listening Skills (Bahasa)" },
+      name:   { id: "Skill Readiness Certificate — Employability Skills: Job Ready (With SRC) Bahasa (Advanced Level)", en: "Skill Readiness Certificate — Employability Skills: Job Ready (With SRC) Bahasa (Advanced Level)" },
       issuer: { id: "Wadhwani Foundation", en: "Wadhwani Foundation" },
       year:   "2026",
-      link:   "https://drive.google.com/file/d/1tgk6dpfeT_cXfAFgJ680beAhIkZQjm_f/view?usp=sharing",
-      tags:   ["Communication", "Soft Skills"]
+      link:   "https://drive.google.com/file/d/1iI37wXUWe2bW7lTyeK2382jkuc9OnJF5/view?usp=sharing",
+      tags:   ["Employability", "Soft Skills"]
     }
   ],
 
