@@ -89,6 +89,13 @@ window.PORTFOLIO = {
       year:   "2026",
       link:   "https://drive.google.com/file/d/1k9dJZN0b9hBq7s_dcjNYrj9aVX9lOl-k/view?usp=sharing",
       tags:   ["AI", "Google"]
+    },
+    {
+      name:   { id: "Microcertificate of Completion — Effective Speaking and Listening Skills (Bahasa)", en: "Microcertificate of Completion — Effective Speaking and Listening Skills (Bahasa)" },
+      issuer: { id: "Wadhwani Foundation", en: "Wadhwani Foundation" },
+      year:   "2026",
+      link:   "https://drive.google.com/file/d/1tgk6dpfeT_cXfAFgJ680beAhIkZQjm_f/view?usp=sharing",
+      tags:   ["Communication", "Soft Skills"]
     }
   ],
 
