@@ -433,6 +433,150 @@
     });
   }
 
+  /* ---------------- Interactive effects ---------------- */
+  function motionAllowed() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    return !reduce && !!fine;
+  }
+
+  /* 1. Cursor follower — a chunky neubrutalist dot that trails the pointer. */
+  function initCursorFollower() {
+    if (!motionAllowed() || !document.body) return;
+    if (document.querySelector(".cursor-follower")) return;
+
+    var dot = document.createElement("div");
+    dot.className = "cursor-follower";
+    dot.setAttribute("aria-hidden", "true");
+    document.body.appendChild(dot);
+
+    var targetX = window.innerWidth / 2, targetY = window.innerHeight / 2;
+    var curX = targetX, curY = targetY;
+    var rafId = null;
+    var active = false, down = false;
+    var curScale = 1;
+    var activeSelector = "a, button, .chip, .tag-list li, .sticker, .skill-card, .project-card, .cert-card, .edu-card, .facts-card, .timeline-body, .award";
+
+    function targetScale() {
+      if (active) return down ? 1.6 : 2.2;
+      return down ? 0.7 : 1;
+    }
+
+    function onMove(e) {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      dot.classList.add("is-visible");
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    function tick() {
+      rafId = null;
+      curX += (targetX - curX) * 0.18;
+      curY += (targetY - curY) * 0.18;
+      curScale += (targetScale() - curScale) * 0.22;
+      dot.style.transform =
+        "translate3d(" + curX.toFixed(2) + "px," + curY.toFixed(2) + "px,0) scale(" + curScale.toFixed(3) + ")";
+      var settled = Math.abs(targetX - curX) < 0.4 && Math.abs(targetY - curY) < 0.4 &&
+                    Math.abs(targetScale() - curScale) < 0.01;
+      if (!settled) rafId = requestAnimationFrame(tick);
+    }
+
+    function kick() { if (!rafId) rafId = requestAnimationFrame(tick); }
+
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerover", function (e) {
+      var on = !!(e.target.closest && e.target.closest(activeSelector));
+      if (on === active) return;
+      active = on;
+      dot.classList.toggle("is-active", on);
+      kick();
+    }, { passive: true });
+    document.addEventListener("pointerdown", function () { down = true; kick(); }, { passive: true });
+    document.addEventListener("pointerup", function () { down = false; kick(); }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", function () {
+      active = false; down = false;
+      dot.classList.remove("is-visible", "is-active");
+    }, { passive: true });
+    window.addEventListener("blur", function () {
+      active = false; down = false;
+      dot.classList.remove("is-visible", "is-active");
+    });
+  }
+
+  /* 2. Magnetic buttons & chips — element leans toward the pointer. */
+  function initMagnetic() {
+    if (!motionAllowed()) return;
+
+    var selector = ".btn, .chip, .social-link";
+    var strength = 0.28;
+
+    function attach(el) {
+      if (el.dataset.magnetic === "1") return;
+      if (el.closest && el.closest(".site-header")) return; // keep header controls steady
+      el.dataset.magnetic = "1";
+      el.classList.add("magnetic");
+
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        var max = 9;
+        el.style.translate =
+          Math.max(-max, Math.min(max, dx * strength)).toFixed(2) + "px " +
+          Math.max(-max, Math.min(max, dy * strength)).toFixed(2) + "px";
+      });
+      el.addEventListener("pointerleave", function () {
+        el.style.translate = "";
+      });
+    }
+
+    document.querySelectorAll(selector).forEach(attach);
+
+    /* Re-attach to elements rendered later (language switch re-renders content). */
+    document.addEventListener("languagechange", function () {
+      document.querySelectorAll(selector).forEach(attach);
+    });
+  }
+
+  /* 3. 3D tilt + dynamic hard shadow on cards. */
+  function initTilt() {
+    if (!motionAllowed()) return;
+
+    var selector = ".project-card, .cert-card, .skill-card";
+    var maxTilt = 6;
+
+    function attach(el) {
+      if (el.dataset.tilt === "1") return;
+      el.dataset.tilt = "1";
+      el.classList.add("tilt");
+
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;   // -0.5 .. 0.5
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty("--ry", (px * maxTilt).toFixed(2) + "deg");
+        el.style.setProperty("--rx", (-py * maxTilt).toFixed(2) + "deg");
+        /* shadow shifts opposite to the tilt so the card feels lifted */
+        el.style.setProperty("--sx", (-px * 8).toFixed(2) + "px");
+        el.style.setProperty("--sy", (-py * 8).toFixed(2) + "px");
+        el.classList.add("is-tilting");
+      });
+      el.addEventListener("pointerleave", function () {
+        el.style.removeProperty("--rx");
+        el.style.removeProperty("--ry");
+        el.style.removeProperty("--sx");
+        el.style.removeProperty("--sy");
+        el.classList.remove("is-tilting");
+      });
+    }
+
+    document.querySelectorAll(selector).forEach(attach);
+
+    document.addEventListener("languagechange", function () {
+      document.querySelectorAll(selector).forEach(attach);
+    });
+  }
+
   /* ---------------- Active nav link ---------------- */
   function initActiveNav() {
     var links = Array.prototype.slice.call(document.querySelectorAll(".nav a[href^='#']"));
@@ -518,5 +662,8 @@
     initActiveNav();
     initCopyEmail();
     initYear();
+    initCursorFollower();
+    initMagnetic();
+    initTilt();
   });
 })();

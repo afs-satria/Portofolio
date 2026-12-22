@@ -384,6 +384,35 @@ p { margin: 0 0 1rem; }
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
 
+/* ---------- Interactive effects ---------- */
+/* Cursor follower (created by JS on fine-pointer devices only) */
+.cursor-follower {
+  position: fixed; top: 0; left: 0; width: 18px; height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 3px solid var(--ink); border-radius: 50%;
+  background: var(--pink);
+  pointer-events: none; z-index: 9999;
+  opacity: 0;
+  transition: background-color .18s var(--ease), opacity .2s var(--ease);
+  will-change: transform;
+}
+.cursor-follower.is-visible { opacity: 1; }
+.cursor-follower.is-active { background: transparent; }
+
+/* 3D tilt + dynamic hard shadow (JS sets --rx/--ry/--sx/--sy) */
+.tilt { transition: transform .35s var(--ease), box-shadow .35s var(--ease), opacity .6s var(--ease); }
+.tilt:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate(-3px, -3px);
+  box-shadow: calc(10px + var(--sx, 0px)) calc(10px + var(--sy, 0px)) 0 var(--ink);
+}
+.tilt.is-tilting { transition: transform .08s linear, box-shadow .16s var(--ease), opacity .6s var(--ease); }
+
+/* Magnetic buttons/chips: smooth follow + ease back on release */
+.magnetic {
+  transition: translate .22s var(--ease), transform .12s var(--ease),
+              box-shadow .12s var(--ease), background-color .2s var(--ease);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   /* nav becomes a drawer */
@@ -428,5 +457,7 @@ p { margin: 0 0 1rem; }
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .cursor-follower { display: none; }
+  .tilt:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-hover); }
   * { transition-duration: .001ms !important; }
 }
