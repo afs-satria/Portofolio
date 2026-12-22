@@ -391,6 +391,14 @@ p { margin: 0 0 1rem; }
 /* ---------- Utility ---------- */
 [hidden] { display: none !important; }
 
+/* Invisible anchor at the very top of the document.
+   It must NOT live on the sticky header, otherwise the browser considers
+   the target always in view and never scrolls. */
+.anchor-top {
+  position: absolute; top: 0; left: 0;
+  width: 1px; height: 1px; pointer-events: none;
+}
+
 /* ---------- Reveal animation ---------- */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }

@@ -685,6 +685,32 @@
     });
   }
 
+  /* ---------------- Back to top ---------------- */
+  function initBackToTop() {
+    function scrollTop(instant) {
+      var reduce = reduceMotion();
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: (instant || reduce) ? "auto" : "smooth" });
+      } catch (e) {
+        window.scrollTo(0, 0); // very old browsers: options object unsupported
+      }
+      /* Keep the URL clean — no lingering #top fragment. */
+      if (window.history && window.history.replaceState) {
+        try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) { /* ignore */ }
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest ? e.target.closest('a[href="#top"]') : null;
+      if (!link) return;
+      e.preventDefault();
+      scrollTop(false);
+    });
+
+    /* If the page loads with #top already in the URL, jump up immediately. */
+    if (window.location.hash === "#top") scrollTop(true);
+  }
+
   /* ---------------- Footer year ---------------- */
   function initYear() {
     var el = document.querySelector("[data-year]");
@@ -704,6 +730,7 @@
     observeReveals();
     initActiveNav();
     initCopyEmail();
+    initBackToTop();
     initYear();
     initCursorTrail();
     initMagnetic();
