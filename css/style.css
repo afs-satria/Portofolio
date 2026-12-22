@@ -405,9 +405,11 @@ p { margin: 0 0 1rem; }
   100% { opacity: 0; scale: .15; rotate: var(--rot, 0deg); }
 }
 
-/* 3D tilt + dynamic hard shadow (JS sets --rx/--ry/--sx/--sy) */
+/* 3D tilt + dynamic hard shadow (JS sets --rx/--ry/--sx/--sy).
+   .is-tilting is the touch-friendly trigger; :hover covers mouse before JS kicks in. */
 .tilt { transition: transform .35s var(--ease), box-shadow .35s var(--ease), opacity .6s var(--ease); }
-.tilt:hover {
+.tilt:hover,
+.tilt.is-tilting {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate(-3px, -3px);
   box-shadow: calc(10px + var(--sx, 0px)) calc(10px + var(--sy, 0px)) 0 var(--ink);
 }
@@ -485,6 +487,7 @@ p { margin: 0 0 1rem; }
   .marquee-track { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .cursor-trail { display: none; }
-  .tilt:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-hover); }
+  .tilt:hover,
+  .tilt.is-tilting { transform: translate(-3px, -3px); box-shadow: var(--shadow-hover); }
   * { transition-duration: .001ms !important; }
 }

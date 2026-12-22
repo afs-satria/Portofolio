@@ -434,16 +434,16 @@
   }
 
   /* ---------------- Interactive effects ---------------- */
-  function motionAllowed() {
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    return !reduce && !!fine;
+  /* Effects run on both fine pointers (mouse/pen) and touch devices.
+     Only "reduce motion" turns them off. */
+  function reduceMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
 
   /* 1. Cursor trail — colorful neubrutalist blocks left behind the pointer,
-        angled along the direction of movement. */
+        angled along the direction of movement. Works with a finger too. */
   function initCursorTrail() {
-    if (!motionAllowed() || !document.body) return;
+    if (reduceMotion() || !document.body) return;
 
     var COLORS = ["trail-yellow", "trail-pink", "trail-blue", "trail-green"];
     var MIN_DIST = 22;          // px travelled before the next block drops
@@ -473,37 +473,58 @@
       });
     }
 
-    document.addEventListener("pointermove", function (e) {
+    function handleMove(x, y) {
       if (lastX === null) {
-        lastX = e.clientX;
-        lastY = e.clientY;
+        lastX = x;
+        lastY = y;
         return;
       }
-      var dx = e.clientX - lastX;
-      var dy = e.clientY - lastY;
+      var dx = x - lastX;
+      var dy = y - lastY;
       var dist = Math.sqrt(dx * dx + dy * dy);
       if (dist < MIN_DIST) return;
 
-      var angle = Math.atan2(dy, dx) * (180 / Math.PI);
-      spawn(e.clientX, e.clientY, angle);
-      lastX = e.clientX;
-      lastY = e.clientY;
-    }, { passive: true });
+      spawn(x, y, Math.atan2(dy, dx) * (180 / Math.PI));
+      lastX = x;
+      lastY = y;
+    }
 
-    document.documentElement.addEventListener("pointerleave", function () {
+    function reset() {
       lastX = null;
       lastY = null;
+    }
+
+    /* Mouse / pen / stylus */
+    document.addEventListener("pointermove", function (e) {
+      handleMove(e.clientX, e.clientY);
     }, { passive: true });
 
-    window.addEventListener("blur", function () {
-      lastX = null;
-      lastY = null;
-    });
+    /* Touch: pointermove stops once the browser starts scrolling, but passive
+       touchmove keeps firing — so the trail follows the finger during scroll. */
+    document.addEventListener("touchstart", function (e) {
+      var t = e.touches && e.touches[0];
+      if (!t) return;
+      lastX = t.clientX;
+      lastY = t.clientY;
+      spawn(t.clientX, t.clientY, 0);   // instant feedback on tap
+    }, { passive: true });
+
+    document.addEventListener("touchmove", function (e) {
+      var t = e.touches && e.touches[0];
+      if (!t) return;
+      handleMove(t.clientX, t.clientY);
+    }, { passive: true });
+
+    document.addEventListener("touchend", reset, { passive: true });
+    document.addEventListener("touchcancel", reset, { passive: true });
+
+    document.documentElement.addEventListener("pointerleave", reset, { passive: true });
+    window.addEventListener("blur", reset);
   }
 
-  /* 2. Magnetic buttons & chips — element leans toward the pointer. */
+  /* 2. Magnetic buttons & chips — element leans toward the pointer/finger. */
   function initMagnetic() {
-    if (!motionAllowed()) return;
+    if (reduceMotion()) return;
 
     var selector = ".btn, .chip, .social-link";
     var strength = 0.28;
@@ -514,18 +535,30 @@
       el.dataset.magnetic = "1";
       el.classList.add("magnetic");
 
-      el.addEventListener("pointermove", function (e) {
+      function pull(x, y) {
         var r = el.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2);
-        var dy = e.clientY - (r.top + r.height / 2);
+        var dx = x - (r.left + r.width / 2);
+        var dy = y - (r.top + r.height / 2);
         var max = 9;
         el.style.translate =
           Math.max(-max, Math.min(max, dx * strength)).toFixed(2) + "px " +
           Math.max(-max, Math.min(max, dy * strength)).toFixed(2) + "px";
-      });
-      el.addEventListener("pointerleave", function () {
+      }
+      function release() {
         el.style.translate = "";
+      }
+
+      el.addEventListener("pointermove", function (e) {
+        pull(e.clientX, e.clientY);
       });
+      el.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "touch") pull(e.clientX, e.clientY);
+      }, { passive: true });
+      el.addEventListener("pointerup", function (e) {
+        if (e.pointerType === "touch") release();
+      }, { passive: true });
+      el.addEventListener("pointercancel", release, { passive: true });
+      el.addEventListener("pointerleave", release);
     }
 
     document.querySelectorAll(selector).forEach(attach);
@@ -538,7 +571,7 @@
 
   /* 3. 3D tilt + dynamic hard shadow on cards. */
   function initTilt() {
-    if (!motionAllowed()) return;
+    if (reduceMotion()) return;
 
     var selector = ".project-card, .cert-card, .skill-card";
     var maxTilt = 6;
@@ -548,24 +581,36 @@
       el.dataset.tilt = "1";
       el.classList.add("tilt");
 
-      el.addEventListener("pointermove", function (e) {
+      function apply(x, y) {
         var r = el.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5;   // -0.5 .. 0.5
-        var py = (e.clientY - r.top) / r.height - 0.5;
+        var px = (x - r.left) / r.width - 0.5;   // -0.5 .. 0.5
+        var py = (y - r.top) / r.height - 0.5;
         el.style.setProperty("--ry", (px * maxTilt).toFixed(2) + "deg");
         el.style.setProperty("--rx", (-py * maxTilt).toFixed(2) + "deg");
         /* shadow shifts opposite to the tilt so the card feels lifted */
         el.style.setProperty("--sx", (-px * 8).toFixed(2) + "px");
         el.style.setProperty("--sy", (-py * 8).toFixed(2) + "px");
         el.classList.add("is-tilting");
-      });
-      el.addEventListener("pointerleave", function () {
+      }
+      function reset() {
         el.style.removeProperty("--rx");
         el.style.removeProperty("--ry");
         el.style.removeProperty("--sx");
         el.style.removeProperty("--sy");
         el.classList.remove("is-tilting");
+      }
+
+      el.addEventListener("pointermove", function (e) {
+        apply(e.clientX, e.clientY);
       });
+      el.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "touch") apply(e.clientX, e.clientY);
+      }, { passive: true });
+      el.addEventListener("pointerup", function (e) {
+        if (e.pointerType === "touch") reset();
+      }, { passive: true });
+      el.addEventListener("pointercancel", reset, { passive: true });
+      el.addEventListener("pointerleave", reset);
     }
 
     document.querySelectorAll(selector).forEach(attach);
