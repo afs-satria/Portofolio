@@ -84,6 +84,9 @@
       "projects.p3.tag": "Web",
       "projects.p3.title": "Portofolio Pribadi",
       "projects.p3.desc": "Website yang sedang Anda lihat ini — portofolio pribadi yang ringan dan responsif, dibangun dengan HTML, CSS, dan JavaScript murni tanpa build step, lengkap dengan dukungan dua bahasa (ID/EN).",
+      "projects.p4.tag": "Kolaborasi",
+      "projects.p4.title": "Portal Informasi Desa Fajar Baru",
+      "projects.p4.desc": "Tugas besar berkelompok: portal informasi resmi Desa Fajar Baru, Kecamatan Jati Agung, Lampung Selatan. Dibangun dengan Next.js 16, TypeScript, Tailwind CSS, dan Supabase — menampilkan profil desa, tautan layanan warga, peta interaktif fasilitas, QR code berpelacakan, serta dashboard admin. Kontribusi saya: aset desain (logo desa, panduan merek) dan ikon SVG untuk tautan layanan.",
 
       "certifications.label": "Sertifikasi",
       "certifications.title": "Sertifikasi & Pelatihan",
@@ -179,6 +182,9 @@
       "projects.p3.tag": "Web",
       "projects.p3.title": "Personal Portfolio",
       "projects.p3.desc": "The site you're looking at now — a lightweight, responsive personal portfolio built with plain HTML, CSS, and JavaScript, no build step, with bilingual support (ID/EN).",
+      "projects.p4.tag": "Collaboration",
+      "projects.p4.title": "Desa Fajar Baru Information Portal",
+      "projects.p4.desc": "A group capstone project: the official information portal for Desa Fajar Baru, Jati Agung, South Lampung. Built with Next.js 16, TypeScript, Tailwind CSS, and Supabase — featuring a village profile, resident service links, an interactive facility map, trackable QR codes, and an admin dashboard. My contribution: design assets (village logo, brand guidelines) and SVG icons for the service links.",
 
       "certifications.label": "Certifications",
       "certifications.title": "Certifications & Training",
