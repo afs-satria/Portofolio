@@ -456,6 +456,27 @@ p { margin: 0 0 1rem; }
   .timeline-dot { width: 19px; height: 19px; left: 3px; }
   .award { flex-direction: column; gap: .6rem; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
+
+  /* Header must fit the viewport, otherwise the whole page gets a
+     wider layout viewport and full-bleed borders stop short of the edge. */
+  .header-inner { gap: 8px; }
+  .brand { gap: 4px; }
+  .brand-mark { font-size: .95rem; padding: 4px 8px; }
+  .brand-dot { width: 10px; height: 10px; }
+  .header-actions { gap: 6px; }
+  .header-actions .btn-ghost { padding: .45rem .55rem; font-size: .8rem; }
+
+  /* Long links (email, LinkedIn) may not fit a narrow card — let them wrap. */
+  .social-link { max-width: 100%; }
+  .social-link > span:last-child { overflow-wrap: anywhere; }
+  .social-icon { flex: none; }
+}
+
+@media (max-width: 380px) {
+  .brand-dot { display: none; }
+  .brand-mark { font-size: .85rem; padding: 4px 7px; }
+  .header-actions { gap: 5px; }
+  .header-actions .btn-ghost { padding: .4rem .45rem; }
 }
 
 /* ---------- Accessibility: reduce motion ---------- */
