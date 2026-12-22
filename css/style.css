@@ -303,6 +303,26 @@ p { margin: 0 0 1rem; }
 .project-num { font-family: var(--font-display); font-size: 1.6rem; color: color-mix(in srgb, var(--ink) 35%, transparent); }
 .project-card h3 { font-size: 1.5rem; margin-bottom: .7rem; }
 .project-card p { color: var(--ink-soft); }
+
+/* Role callout inside a project card (e.g. UI/UX contribution) */
+.contrib {
+  background: var(--bg-alt); border: var(--border); border-radius: var(--radius-sm);
+  padding: 14px 16px; margin: 0 0 1rem;
+}
+.contrib-label {
+  font-family: var(--font-display); font-size: .78rem; letter-spacing: .06em;
+  text-transform: uppercase; margin: 0 0 .6rem;
+}
+.project-card .contrib-label { color: var(--ink); }
+.contrib-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
+.contrib-list li {
+  position: relative; padding-left: 1.1rem; font-size: .92rem; line-height: 1.5;
+  color: var(--ink-soft);
+}
+.contrib-list li::before {
+  content: ""; position: absolute; left: 0; top: .55em;
+  width: 7px; height: 7px; background: var(--ink); border-radius: 50%;
+}
 .project-card .tag-list { margin: 1rem 0 1.4rem; }
 .link-arrow {
   margin-top: auto; align-self: flex-start; font-weight: 700; text-decoration: none;
