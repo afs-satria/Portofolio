@@ -440,66 +440,64 @@
     return !reduce && !!fine;
   }
 
-  /* 1. Cursor follower — a chunky neubrutalist dot that trails the pointer. */
-  function initCursorFollower() {
+  /* 1. Cursor trail — colorful neubrutalist blocks left behind the pointer,
+        angled along the direction of movement. */
+  function initCursorTrail() {
     if (!motionAllowed() || !document.body) return;
-    if (document.querySelector(".cursor-follower")) return;
 
-    var dot = document.createElement("div");
-    dot.className = "cursor-follower";
-    dot.setAttribute("aria-hidden", "true");
-    document.body.appendChild(dot);
+    var COLORS = ["trail-yellow", "trail-pink", "trail-blue", "trail-green"];
+    var MIN_DIST = 22;          // px travelled before the next block drops
+    var MAX_BLOCKS = 28;        // cap live nodes for performance
 
-    var targetX = window.innerWidth / 2, targetY = window.innerHeight / 2;
-    var curX = targetX, curY = targetY;
-    var rafId = null;
-    var active = false, down = false;
-    var curScale = 1;
-    var activeSelector = "a, button, .chip, .tag-list li, .sticker, .skill-card, .project-card, .cert-card, .edu-card, .facts-card, .timeline-body, .award";
+    var lastX = null, lastY = null;
+    var colorIndex = 0;
+    var live = 0;
 
-    function targetScale() {
-      if (active) return down ? 1.6 : 2.2;
-      return down ? 0.7 : 1;
+    function spawn(x, y, angle) {
+      if (live >= MAX_BLOCKS) return;
+      var block = document.createElement("span");
+      block.className = "cursor-trail " + COLORS[colorIndex % COLORS.length];
+      block.setAttribute("aria-hidden", "true");
+      /* position + slight random jitter keeps the trail organic rather than mechanical */
+      var jx = (Math.random() - 0.5) * 6;
+      var jy = (Math.random() - 0.5) * 6;
+      block.style.translate = (x + jx).toFixed(1) + "px " + (y + jy).toFixed(1) + "px";
+      block.style.setProperty("--rot", angle.toFixed(1) + "deg");
+      document.body.appendChild(block);
+      colorIndex++;
+      live++;
+
+      block.addEventListener("animationend", function () {
+        live--;
+        block.remove();
+      });
     }
 
-    function onMove(e) {
-      targetX = e.clientX;
-      targetY = e.clientY;
-      dot.classList.add("is-visible");
-      if (!rafId) rafId = requestAnimationFrame(tick);
-    }
+    document.addEventListener("pointermove", function (e) {
+      if (lastX === null) {
+        lastX = e.clientX;
+        lastY = e.clientY;
+        return;
+      }
+      var dx = e.clientX - lastX;
+      var dy = e.clientY - lastY;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < MIN_DIST) return;
 
-    function tick() {
-      rafId = null;
-      curX += (targetX - curX) * 0.18;
-      curY += (targetY - curY) * 0.18;
-      curScale += (targetScale() - curScale) * 0.22;
-      dot.style.transform =
-        "translate3d(" + curX.toFixed(2) + "px," + curY.toFixed(2) + "px,0) scale(" + curScale.toFixed(3) + ")";
-      var settled = Math.abs(targetX - curX) < 0.4 && Math.abs(targetY - curY) < 0.4 &&
-                    Math.abs(targetScale() - curScale) < 0.01;
-      if (!settled) rafId = requestAnimationFrame(tick);
-    }
-
-    function kick() { if (!rafId) rafId = requestAnimationFrame(tick); }
-
-    document.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerover", function (e) {
-      var on = !!(e.target.closest && e.target.closest(activeSelector));
-      if (on === active) return;
-      active = on;
-      dot.classList.toggle("is-active", on);
-      kick();
+      var angle = Math.atan2(dy, dx) * (180 / Math.PI);
+      spawn(e.clientX, e.clientY, angle);
+      lastX = e.clientX;
+      lastY = e.clientY;
     }, { passive: true });
-    document.addEventListener("pointerdown", function () { down = true; kick(); }, { passive: true });
-    document.addEventListener("pointerup", function () { down = false; kick(); }, { passive: true });
+
     document.documentElement.addEventListener("pointerleave", function () {
-      active = false; down = false;
-      dot.classList.remove("is-visible", "is-active");
+      lastX = null;
+      lastY = null;
     }, { passive: true });
+
     window.addEventListener("blur", function () {
-      active = false; down = false;
-      dot.classList.remove("is-visible", "is-active");
+      lastX = null;
+      lastY = null;
     });
   }
 
@@ -662,7 +660,7 @@
     initActiveNav();
     initCopyEmail();
     initYear();
-    initCursorFollower();
+    initCursorTrail();
     initMagnetic();
     initTilt();
   });
