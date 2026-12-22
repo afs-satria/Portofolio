@@ -65,7 +65,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; letter-spacing
 p { margin: 0 0 1rem; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-.container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+.container { position: relative; z-index: 2; width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 999;
@@ -424,24 +424,17 @@ p { margin: 0 0 1rem; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
 /* ---------- Interactive effects ---------- */
-/* Cursor trail — colorful blocks left behind as the pointer moves (JS-created, fine-pointer only) */
-.cursor-trail {
-  position: fixed; top: 0; left: 0; width: 14px; height: 14px;
-  margin: -7px 0 0 -7px;
-  border: 2px solid var(--ink); border-radius: 4px;
-  pointer-events: none; z-index: 9998;
-  will-change: translate, scale, opacity;
-  animation: trail-pop .65s var(--ease) forwards;
+/* Background dot grid — a fixed canvas sits behind all content and lights up
+   dots near the pointer / finger. It is purely decorative and never blocks input. */
+.bg-dots {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
 }
-.trail-yellow { background: var(--yellow); }
-.trail-pink   { background: var(--pink); }
-.trail-blue   { background: var(--blue); }
-.trail-green  { background: var(--green); }
+/* Opaque bars stay above the canvas so dots never show through them. */
+.site-footer, .marquee { position: relative; z-index: 1; }
 
-@keyframes trail-pop {
-  0%   { opacity: 0; scale: .35; rotate: 0deg; }
-  18%  { opacity: 1; scale: 1;   rotate: var(--rot, 0deg); }
-  100% { opacity: 0; scale: .15; rotate: var(--rot, 0deg); }
+@media (prefers-reduced-motion: reduce) {
+  .bg-dots { display: none; }
 }
 
 /* 3D tilt + dynamic hard shadow (JS sets --rx/--ry/--sx/--sy).
@@ -525,7 +518,6 @@ p { margin: 0 0 1rem; }
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .cursor-trail { display: none; }
   .tilt:hover,
   .tilt.is-tilting { transform: translate(-3px, -3px); box-shadow: var(--shadow-hover); }
   * { transition-duration: .001ms !important; }

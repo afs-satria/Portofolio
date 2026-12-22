@@ -456,86 +456,238 @@
     return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
 
-  /* 1. Cursor trail — colorful neubrutalist blocks left behind the pointer,
-        angled along the direction of movement. Works with a finger too. */
-  function initCursorTrail() {
+  /* 1. Background dot grid — a fixed canvas behind the page content.
+        Dots near the pointer grow and take an accent colour, then spring
+        back when the pointer leaves. Touch spawns a ripple as well. */
+  function initBgDots() {
     if (reduceMotion() || !document.body) return;
 
-    var COLORS = ["trail-yellow", "trail-pink", "trail-blue", "trail-green"];
-    var MIN_DIST = 22;          // px travelled before the next block drops
-    var MAX_BLOCKS = 28;        // cap live nodes for performance
+    var canvas = document.createElement("canvas");
+    canvas.className = "bg-dots";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(canvas, document.body.firstChild);
 
-    var lastX = null, lastY = null;
-    var colorIndex = 0;
-    var live = 0;
+    var ctx = canvas.getContext && canvas.getContext("2d");
+    if (!ctx) { canvas.remove(); return; }
 
-    function spawn(x, y, angle) {
-      if (live >= MAX_BLOCKS) return;
-      var block = document.createElement("span");
-      block.className = "cursor-trail " + COLORS[colorIndex % COLORS.length];
-      block.setAttribute("aria-hidden", "true");
-      /* position + slight random jitter keeps the trail organic rather than mechanical */
-      var jx = (Math.random() - 0.5) * 6;
-      var jy = (Math.random() - 0.5) * 6;
-      block.style.translate = (x + jx).toFixed(1) + "px " + (y + jy).toFixed(1) + "px";
-      block.style.setProperty("--rot", angle.toFixed(1) + "deg");
-      document.body.appendChild(block);
-      colorIndex++;
-      live++;
+    var SPACING = 36;        // grid step (CSS px)
+    var INFLUENCE = 140;     // pointer influence radius
+    var BASE_R = 1.5;        // resting dot radius
+    var MAX_R = 5.4;         // fully charged dot radius
+    var ACCENT_VARS = ["--yellow", "--pink", "--blue", "--green"];
+    var RIPPLE_LIFE = 650;   // ms
+    var RIPPLE_MAX = 240;    // px
 
-      block.addEventListener("animationend", function () {
-        live--;
-        block.remove();
+    var colors = { ink: "#111111", accents: ["#ffd93d", "#ff6b9d", "#4dabf7", "#51cf66"] };
+    var width = 0, height = 0, dpr = 1;
+    var dots = [];
+    var pointer = { x: 0, y: 0, active: false };
+    var pulses = [];
+    var base = document.createElement("canvas");
+    var baseCtx = base.getContext("2d");
+    var running = false;
+
+    function readColors() {
+      var cs = getComputedStyle(document.documentElement);
+      var ink = cs.getPropertyValue("--ink").trim();
+      if (ink) colors.ink = ink;
+      ACCENT_VARS.forEach(function (name, i) {
+        var v = cs.getPropertyValue(name).trim();
+        if (v) colors.accents[i] = v;
       });
     }
 
-    function handleMove(x, y) {
-      if (lastX === null) {
-        lastX = x;
-        lastY = y;
-        return;
+    /* Pre-render the resting grid once; per frame we only redraw lit dots. */
+    function build() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = base.width = Math.round(width * dpr);
+      canvas.height = base.height = Math.round(height * dpr);
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      baseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      baseCtx.clearRect(0, 0, width, height);
+      baseCtx.globalAlpha = 0.16;
+      baseCtx.fillStyle = colors.ink;
+
+      dots = [];
+      var cols = Math.ceil(width / SPACING) + 1;
+      var rows = Math.ceil(height / SPACING) + 1;
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          var x = c * SPACING + SPACING / 2;
+          var y = r * SPACING + SPACING / 2;
+          dots.push({ x: x, y: y, e: 0, ci: (c * 3 + r * 5) % 4 });
+          baseCtx.beginPath();
+          baseCtx.arc(x, y, BASE_R, 0, Math.PI * 2);
+          baseCtx.fill();
+        }
       }
-      var dx = x - lastX;
-      var dy = y - lastY;
-      var dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < MIN_DIST) return;
+      baseCtx.globalAlpha = 1;
 
-      spawn(x, y, Math.atan2(dy, dx) * (180 / Math.PI));
-      lastX = x;
-      lastY = y;
+      render(performance.now());   // paint the resting grid immediately
     }
 
-    function reset() {
-      lastX = null;
-      lastY = null;
+    function render(now) {
+      ctx.clearRect(0, 0, width, height);
+      ctx.drawImage(base, 0, 0, width, height);
+
+      var px = pointer.active ? pointer.x : -9999;
+      var py = pointer.active ? pointer.y : -9999;
+      var inf2 = INFLUENCE * INFLUENCE;
+
+      /* Advance ripple rings: they expand and fade out. */
+      var livePulses = [];
+      for (var i = 0; i < pulses.length; i++) {
+        var p = pulses[i];
+        var age = now - p.t0;
+        if (age >= RIPPLE_LIFE) continue;
+        var t = age / RIPPLE_LIFE;
+        p.radius = RIPPLE_MAX * (1 - (1 - t) * (1 - t));
+        p.alpha = 1 - t;
+        livePulses.push(p);
+      }
+      pulses = livePulses;
+
+      var changed = false;
+
+      /* Update energies (target 0 unless near pointer or a ripple ring). */
+      for (var j = 0; j < dots.length; j++) {
+        var d = dots[j];
+        var target = 0;
+
+        if (pointer.active) {
+          var dx = d.x - px, dy = d.y - py;
+          var dist2 = dx * dx + dy * dy;
+          if (dist2 < inf2) {
+            var f = 1 - Math.sqrt(dist2) / INFLUENCE;
+            target = f * f * (3 - 2 * f);   // smoothstep
+          }
+        }
+
+        for (var k = 0; k < pulses.length; k++) {
+          var pp = pulses[k];
+          var rx = d.x - pp.x, ry = d.y - pp.y;
+          var pd = Math.abs(Math.sqrt(rx * rx + ry * ry) - pp.radius);
+          if (pd < 44) {
+            var boost = (1 - pd / 44) * pp.alpha;
+            if (boost > target) target = boost;
+          }
+        }
+
+        if (d.e !== target) {
+          d.e += (target - d.e) * 0.18;
+          if (Math.abs(target - d.e) < 0.004) d.e = target;
+          changed = true;
+        }
+      }
+
+      /* Lit dots (only those with energy). */
+      for (var m = 0; m < dots.length; m++) {
+        var hd = dots[m];
+        if (hd.e <= 0.01) continue;
+        ctx.globalAlpha = 0.35 + 0.65 * hd.e;
+        ctx.fillStyle = colors.accents[hd.ci];
+        ctx.beginPath();
+        ctx.arc(hd.x, hd.y, BASE_R + (MAX_R - BASE_R) * hd.e, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* Ripple rings. */
+      for (var n = 0; n < pulses.length; n++) {
+        var rp = pulses[n];
+        ctx.globalAlpha = rp.alpha * 0.5;
+        ctx.strokeStyle = colors.accents[n % colors.accents.length];
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, Math.max(1, rp.radius), 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      return changed || pulses.length > 0;
     }
 
-    /* Mouse / pen / stylus */
+    function loop(now) {
+      if (render(now)) requestAnimationFrame(loop);
+      else running = false;
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      requestAnimationFrame(loop);
+    }
+
+    /* Mouse / pen */
     document.addEventListener("pointermove", function (e) {
-      handleMove(e.clientX, e.clientY);
+      if (e.pointerType === "touch") return;
+      pointer.active = true;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      start();
     }, { passive: true });
 
-    /* Touch: pointermove stops once the browser starts scrolling, but passive
-       touchmove keeps firing — so the trail follows the finger during scroll. */
+    document.documentElement.addEventListener("pointerleave", function () {
+      pointer.active = false;
+      start();
+    }, { passive: true });
+
+    window.addEventListener("blur", function () {
+      pointer.active = false;
+      start();
+    });
+
+    /* Touch: light dots around the finger, drop a ripple on tap. */
     document.addEventListener("touchstart", function (e) {
       var t = e.touches && e.touches[0];
       if (!t) return;
-      lastX = t.clientX;
-      lastY = t.clientY;
-      spawn(t.clientX, t.clientY, 0);   // instant feedback on tap
+      pointer.active = true;
+      pointer.x = t.clientX;
+      pointer.y = t.clientY;
+      pulses.push({ x: t.clientX, y: t.clientY, t0: performance.now(), radius: 0, alpha: 1 });
+      if (pulses.length > 6) pulses.shift();
+      start();
     }, { passive: true });
 
     document.addEventListener("touchmove", function (e) {
       var t = e.touches && e.touches[0];
       if (!t) return;
-      handleMove(t.clientX, t.clientY);
+      pointer.active = true;
+      pointer.x = t.clientX;
+      pointer.y = t.clientY;
+      start();
     }, { passive: true });
 
-    document.addEventListener("touchend", reset, { passive: true });
-    document.addEventListener("touchcancel", reset, { passive: true });
+    document.addEventListener("touchend", function () {
+      pointer.active = false;
+      start();
+    }, { passive: true });
 
-    document.documentElement.addEventListener("pointerleave", reset, { passive: true });
-    window.addEventListener("blur", reset);
+    document.addEventListener("touchcancel", function () {
+      pointer.active = false;
+      start();
+    }, { passive: true });
+
+    /* Keep the grid crisp when the viewport or theme changes. */
+    var resizeTimer = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(build, 140);
+    });
+
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        readColors();
+        build();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+
+    readColors();
+    build();
   }
 
   /* 2. Magnetic buttons & chips — element leans toward the pointer/finger. */
@@ -748,7 +900,7 @@
     initCopyEmail();
     initBackToTop();
     initYear();
-    initCursorTrail();
+    initBgDots();
     initMagnetic();
     initTilt();
   });
