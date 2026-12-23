@@ -264,6 +264,12 @@
     }
 
     try { localStorage.setItem(STORAGE_LANG, lang); } catch (e) { /* ignore */ }
+    /* CV download follows the active language. */
+    document.querySelectorAll("[data-cv]").forEach(function (a) {
+      a.setAttribute("href", lang === "en"
+        ? "assets/CV-Arief-Fandi-Satria-EN.pdf"
+        : "assets/CV-Arief-Fandi-Satria.pdf");
+    });
     renderContent(lang);
     document.dispatchEvent(new CustomEvent("languagechange", { detail: { lang: lang } }));
   }

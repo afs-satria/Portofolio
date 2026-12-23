@@ -16,8 +16,8 @@ window.PORTFOLIO = {
     {
       degree:   { id: "S1 Teknik Informatika", en: "Bachelor of Informatics Engineering" },
       school:   { id: "Institut Teknologi Sumatera", en: "Institut Teknologi Sumatera (ITERA)" },
-      period:   { id: "Semester 6 · sedang berjalan", en: "6th semester · in progress" },
-      location: { id: "Indonesia", en: "Indonesia" },
+      period:   { id: "Semester 6 · Agustus 2024 – perkiraan lulus 2028", en: "6th semester · Aug 2024 – expected graduation 2028" },
+      location: { id: "Bandar Lampung, Indonesia", en: "Bandar Lampung, Indonesia" },
       gpa:      "> 3.00 / 4.00", // set null untuk menyembunyikan, contoh: gpa: null
 
       summary: {
@@ -53,14 +53,22 @@ window.PORTFOLIO = {
   --------------------------------------------------------------- */
   experience: [
     {
-      role:   { id: "Staff Keamanan", en: "Security Staff" },
-      org:    { id: "HMIF · Aula Parrona", en: "HMIF · Aula Parrona" },
+      role:   { id: "Staff Keamanan — Divisi Koordinator Lapangan", en: "Security Staff — Field Coordinator Division" },
+      org:    { id: "Informatics Goes to TPB (IGTTPB) · HMIF ITERA", en: "Informatics Goes to TPB (IGTTPB) · HMIF ITERA" },
       type:   { id: "Organisasi & Kepanitiaan", en: "Organization & Committee" },
-      period: { id: "2025/2026", en: "2025/2026" },
+      period: { id: "2025", en: "2025" },
       points: [
         {
-          id: "Menjaga keamanan dan ketertiban selama acara serta memastikan seluruh rangkaian kegiatan berjalan lancar, sehingga acara berlangsung dari awal hingga akhir tanpa kendala.",
-          en: "Maintained security and order throughout the event and ensured the entire agenda ran smoothly, so the event proceeded from start to finish without any issues."
+          id: "Menjaga keamanan dan ketertiban acara pengenalan kampus untuk ±212 mahasiswa Teknik Informatika 2025, dalam tim 27 orang yang terbagi 3 sub-divisi (Komdis, Keamanan, Medis).",
+          en: "Maintained security and order at a campus orientation event for ±212 first-year Informatics Engineering students, as part of a 27-person team split into 3 sub-divisions (Discipline, Security, Medical)."
+        },
+        {
+          id: "Bertugas di sub-divisi Keamanan (9 staf + 1 kepala sub-divisi) di bawah Divisi Koordinator Lapangan; rencana teknis pengamanan disusun jauh sebelum hari acara.",
+          en: "Served in the Security sub-division (9 staff + 1 sub-division head) under the Field Coordinator Division; the security plan was prepared well ahead of the event day."
+        },
+        {
+          id: "Mengamankan acara sehari penuh (Subuh–22.00 WIB) dengan hasil: tanpa laporan kehilangan barang, tanpa kendala teknis yang mengganggu, peserta sakit tertangani, dan acara kondusif hingga selesai.",
+          en: "Secured a full-day event (dawn–22:00 WIB) with the outcome: no reported lost items, no technical issues disrupting the event, sick participants handled, and the event ran smoothly to completion."
         }
       ],
       tags: ["Security", "Event", "Teamwork"]
@@ -96,6 +104,13 @@ window.PORTFOLIO = {
       year:   "2026",
       link:   "https://drive.google.com/file/d/1iI37wXUWe2bW7lTyeK2382jkuc9OnJF5/view?usp=sharing",
       tags:   ["Employability", "Soft Skills"]
+    },
+    {
+      name:   { id: "Pendamping Proses Produk Halal", en: "Halal Product Process Assistant" },
+      issuer: { id: "Kementerian Agama R.I.", en: "Ministry of Religious Affairs of the Republic of Indonesia" },
+      year:   "2026",
+      link:   "https://drive.google.com/file/d/1V9vMbixO6pIA9PqVaLcufINwHnfxqjlm/view?usp=sharing",
+      tags:   ["Training", "Halal"]
     }
   ],
 
