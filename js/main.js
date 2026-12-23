@@ -128,6 +128,10 @@
       "contact.copy": "Salin Email",
       "contact.copied": "Email Tersalin!",
       "contact.cv": "Unduh CV",
+      "contact.socialGithub": "GitHub",
+      "contact.socialLinkedin": "LinkedIn",
+      "contact.socialEmail": "Email",
+      "contact.socialPhone": "Telepon",
 
       "footer.note": "Dirancang & dibangun sendiri dengan HTML, CSS & JavaScript.",
       "footer.back": "Kembali ke atas ↑"
@@ -252,6 +256,10 @@
       "contact.copy": "Copy Email",
       "contact.copied": "Email Copied!",
       "contact.cv": "Download CV",
+      "contact.socialGithub": "GitHub",
+      "contact.socialLinkedin": "LinkedIn",
+      "contact.socialEmail": "Email",
+      "contact.socialPhone": "Phone",
 
       "footer.note": "Handcrafted with HTML, CSS & JavaScript.",
       "footer.back": "Back to top ↑"

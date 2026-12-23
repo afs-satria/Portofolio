@@ -110,8 +110,8 @@ window.PORTFOLIO = {
       issuer: { id: "Kementerian Agama R.I.", en: "Ministry of Religious Affairs of the Republic of Indonesia" },
       year:   "2026",
       desc:   {
-        id: "25–27 Maret 2026 · daring · 24 jam pelajaran · dinyatakan lulus",
-        en: "25–27 March 2026 · online · 24 class hours · passed"
+        id: "25–27 Maret 2026 · Daring · 24 Jam Pelajaran · Dinyatakan Lulus",
+        en: "25–27 March 2026 · Online · 24 Class Hours · Passed"
       },
       link:   "https://drive.google.com/file/d/1V9vMbixO6pIA9PqVaLcufINwHnfxqjlm/view?usp=sharing",
       tags:   ["Training", "Halal"]
