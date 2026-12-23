@@ -67,8 +67,8 @@ window.PORTFOLIO = {
           en: "Served in the Security sub-division (9 staff + 1 sub-division head) under the Field Coordinator Division; the security plan was prepared well ahead of the event day."
         },
         {
-          id: "Mengamankan acara sehari penuh (Subuh–22.00 WIB) dengan hasil: tanpa laporan kehilangan barang, tanpa kendala teknis yang mengganggu, peserta sakit tertangani, dan acara kondusif hingga selesai.",
-          en: "Secured a full-day event (dawn–22:00 WIB) with the outcome: no reported lost items, no technical issues disrupting the event, sick participants handled, and the event ran smoothly to completion."
+          id: "Mengamankan acara sehari penuh (05.30–21.30 WIB) dengan hasil: tanpa laporan kehilangan barang, tanpa kendala teknis yang mengganggu, peserta sakit tertangani, dan acara kondusif hingga selesai.",
+          en: "Secured a full-day event (05:30–21:30 WIB) with the outcome: no reported lost items, no technical issues disrupting the event, sick participants handled, and the event ran smoothly to completion."
         }
       ],
       tags: ["Security", "Event", "Teamwork"]
@@ -109,6 +109,10 @@ window.PORTFOLIO = {
       name:   { id: "Pendamping Proses Produk Halal", en: "Halal Product Process Assistant" },
       issuer: { id: "Kementerian Agama R.I.", en: "Ministry of Religious Affairs of the Republic of Indonesia" },
       year:   "2026",
+      desc:   {
+        id: "25–27 Maret 2026 · daring · 24 jam pelajaran · dinyatakan lulus",
+        en: "25–27 March 2026 · online · 24 class hours · passed"
+      },
       link:   "https://drive.google.com/file/d/1V9vMbixO6pIA9PqVaLcufINwHnfxqjlm/view?usp=sharing",
       tags:   ["Training", "Halal"]
     }
